@@ -1,0 +1,41 @@
+import random
+LOWER_BOUND = 1
+UPPER_BOUND = 100
+secret_number = random.randint(LOWER_BOUND, UPPER_BOUND)
+print(f"Now I'm thinking about a number that ranges from {LOWER_BOUND} to {UPPER_BOUND} ")
+print("Guess what it is!")
+
+def check_guess(guess, secret):
+    if guess < secret:
+        return "Too small! Try a larger one~"
+    elif guess > secret:
+        return "Too large! Try a smaller one~"
+    else:
+        return "Congratulations! You've found out the corresponding number!"
+attempts = 0
+max_attempts = 10
+
+print(f"You have {max_attempts} chances. Here we start!\n")
+
+while attempts < max_attempts:
+    try:
+        guess = int(input("Please input your assumption: "))
+    except ValueError:
+        print("Invalid number! Try enter a whole number~")
+        continue
+
+    attempts += 1
+   
+    result = check_guess(guess, secret_number)
+    print(result)
+   
+    if guess == secret_number:
+        print(f"{attempts} times till you get the answer! Well done! ")
+        break
+   
+    remaining = max_attempts - attempts
+    if remaining > 0:
+        print(f"{remaining} chances remaining~ \n")
+    else:
+        print("Just wasted all your chances! ")
+        print(f"The secret number is {secret_number}. Try again next time~ ")
